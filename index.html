@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaCoreVerve Corporation | Complete Design, Print, Packaging, Raw Materials &amp; Manufacturing Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A1628',
+            emeraldDeep: '#0F3D3E',
+            gold: '#D4AF37',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --accent: #D4AF37;
+      --accent-rgb: 212, 175, 55;
+      --glow: rgba(212, 175, 55, 0.34);
+      --glow-strong: rgba(212, 175, 55, 0.58);
+      --bg-base: #0A1628;
+      --bg-surface: #0F3D3E;
+      --card-bg: rgba(10, 22, 40, 0.78);
+      --border-soft: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(15, 61, 62, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 40%);
+      color: #E2E8F0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease;
+    }
+
+    .accent-text { color: var(--accent); transition: color 0.45s ease; }
+    .accent-bg { background-color: var(--accent); transition: background-color 0.45s ease, box-shadow 0.45s ease; }
+    .accent-border { border-color: var(--accent); transition: border-color 0.45s ease; }
+    .accent-glow { box-shadow: 0 0 28px var(--glow); transition: box-shadow 0.45s ease; }
+
+    .studio-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .glass-panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-soft);
+      transition: border-color 0.4s ease, box-shadow 0.45s ease, transform 0.35s ease, opacity 0.45s ease;
+    }
+    .glass-panel:hover { border-color: rgba(var(--accent-rgb), 0.42); }
+
+    .lamp-cone {
+      opacity: 0;
+      transform-origin: top center;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+      pointer-events: none;
+    }
+    body.lamp-on .lamp-cone { opacity: 1; }
+
+    .lamp-ambient-orb {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.24) 0%, rgba(var(--accent-rgb), 0.06) 45%, transparent 72%);
+      filter: blur(28px);
+      opacity: 0;
+      transition: opacity 0.6s ease, background 0.5s ease;
+      pointer-events: none;
+    }
+    body.lamp-on .lamp-ambient-orb { opacity: 1; }
+
+    #portalCard {
+      opacity: 0.52;
+      transform: translateY(10px) scale(0.985);
+      filter: grayscale(0.4);
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.lamp-on #portalCard {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: grayscale(0);
+      border-color: rgba(var(--accent-rgb), 0.48);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(var(--accent-rgb), 0.16);
+    }
+
+    #cordGroup { cursor: pointer; user-select: none; touch-action: none; }
+
+    @keyframes cordBounce {
+      0% { transform: translateY(0); }
+      30% { transform: translateY(34px); }
+      55% { transform: translateY(-6px); }
+      78% { transform: translateY(10px); }
+      100% { transform: translateY(0); }
+    }
+    .cord-pulling { animation: cordBounce 0.62s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 0; }
+    }
+    .pulse-ring { animation: ringPulse 2.2s infinite; transform-origin: center; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .division-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .division-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .division-card:hover::before { opacity: 1; }
+    .division-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.5);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 0 0 24px rgba(var(--accent-rgb), 0.14);
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #060D1A; }
+    ::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), 0.45); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow { animation: floatSlow 3.6s ease-in-out infinite; }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track { display: flex; width: max-content; animation: marqueeScroll 28s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .filter-pill.active {
+      background-color: var(--accent);
+      color: #060D1A;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="lamp-on studio-grid">
+
+  <!-- 1. STICKY GLASSMORPHIC NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#0A1628]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-white/5 border accent-border flex items-center justify-center accent-glow transition-transform group-hover:scale-105">
+            <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none">
+              <path d="M8 29V11L19 29V11" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M23 11L32 29L35 11" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+              <circle cx="20" cy="20" r="17.5" stroke="var(--accent)" stroke-opacity="0.35" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-bold text-white text-base sm:text-lg tracking-tight">NexaCoreVerve</span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.24em] accent-text">Corporation</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#divisions" class="hover:text-white transition-colors">Divisions</a>
+          <a href="#work" class="hover:text-white transition-colors">Selected Work</a>
+          <a href="#approach" class="hover:text-white transition-colors">Approach</a>
+          <a href="#sourcing" class="hover:text-white transition-colors">Sourcing</a>
+          <a href="#dashboardSection" class="hover:text-white transition-colors">Dashboard</a>
+          <button type="button" onclick="toggleAIDrawer(true)" class="hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer">
+            <span class="w-2 h-2 rounded-full accent-bg"></span>
+            <span>Live AI</span>
+          </button>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="triggerCordPull()" title="Pull Lamp Cord / Switch Ambient Hue" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition-all cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full accent-bg shadow"></span>
+            <span id="hueName">Metallic Gold</span>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Open menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-white cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="hidden lg:hidden bg-[#07101F]/95 backdrop-blur-xl border-t border-white/10 px-4 py-4 space-y-2 text-sm">
+      <a href="#divisions" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5" onclick="closeMobileNav()">Divisions</a>
+      <a href="#work" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5" onclick="closeMobileNav()">Selected Work</a>
+      <a href="#approach" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5" onclick="closeMobileNav()">Strategic Approach</a>
+      <a href="#sourcing" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5" onclick="closeMobileNav()">Sourcing &amp; Workflow</a>
+      <a href="#dashboardSection" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5" onclick="closeMobileNav()">Dashboard</a>
+      <button type="button" onclick="toggleAIDrawer(true); closeMobileNav();" class="w-full text-left px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 flex items-center gap-2 cursor-pointer">
+        <span class="w-2 h-2 rounded-full accent-bg"></span> Live AI Assistant
+      </button>
+      <a href="#contact" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5" onclick="closeMobileNav()">Contact</a>
+      <button type="button" onclick="triggerCordPull()" class="w-full mt-2 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+        <span class="w-2.5 h-2.5 rounded-full accent-bg"></span>
+        Switch Lamp Hue (<span id="hueNameMobile">Metallic Gold</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. HERO WITH INTERACTIVE PULL-CORD LAMP & CLIENT ORDER PORTAL -->
+  <section id="hero" class="relative min-h-screen pt-28 pb-16 sm:pt-32 sm:pb-24 flex items-center overflow-hidden">
+    <div class="lamp-ambient-orb -top-10 left-[8%] sm:left-[18%]"></div>
+    <div class="lamp-ambient-orb bottom-0 right-[5%]" style="width: 380px; height: 380px;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+      <div class="text-center mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold tracking-wider uppercase text-slate-300 mb-4">
+          <span class="w-2 h-2 rounded-full accent-bg animate-pulse"></span>
+          Bogura, Bangladesh &bull; North Bengal &amp; Nationwide
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
+          Complete Design, Print, Packaging, Raw Materials &amp; <span class="accent-text">Manufacturing Solutions</span>
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-slate-400 max-w-3xl mx-auto">
+          Sign up once, sign in anytime to create orders, track live status updates from NexaCoreVerve Corporation, or pull the lamp cord to cycle studio mood hues.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- LEFT: Interactive SVG Desk Lamp -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center relative select-none">
+          <div class="relative w-full max-w-[440px] flex justify-center">
+            <svg id="lampSvg" viewBox="0 0 420 470" class="w-full h-auto overflow-visible" role="img" aria-label="Interactive Desk Lamp with Pull Cord">
+              <defs>
+                <linearGradient id="lightConeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.52" />
+                  <stop offset="52%" stop-color="var(--accent)" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                  <stop offset="45%" stop-color="var(--accent)" stop-opacity="0.75" />
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                </radialGradient>
+                <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="12" />
+                </filter>
+              </defs>
+
+              <polygon class="lamp-cone" points="145,146 286,146 392,438 62,438" fill="url(#lightConeGrad)" />
+              <ellipse class="lamp-cone" cx="222" cy="436" rx="150" ry="18" fill="var(--accent)" opacity="0.18" filter="url(#softBlur)" />
+
+              <ellipse cx="145" cy="438" rx="68" ry="12" fill="#0D1422" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.5" />
+              <path d="M98 432 C98 424, 192 424, 192 432 L192 438 C192 446, 98 446, 98 438 Z" fill="#111A2B" />
+
+              <line x1="145" y1="428" x2="108" y2="275" stroke="#1E293B" stroke-width="12" stroke-linecap="round" />
+              <line x1="145" y1="428" x2="108" y2="275" stroke="var(--accent)" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+
+              <circle cx="108" cy="275" r="10" fill="#0B111E" stroke="var(--accent)" stroke-width="2.2" />
+              <circle cx="108" cy="275" r="3" fill="var(--accent)" />
+
+              <line x1="108" y1="275" x2="215" y2="96" stroke="#1E293B" stroke-width="10" stroke-linecap="round" />
+              <line x1="108" y1="275" x2="215" y2="96" stroke="var(--accent)" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+
+              <circle cx="215" cy="96" r="8" fill="#0B111E" stroke="var(--accent)" stroke-width="2" />
+
+              <path d="M142 146 C142 78, 288 78, 288 146 Z" fill="#0B1220" stroke="var(--accent)" stroke-width="2" stroke-opacity="0.65" />
+              <ellipse cx="215" cy="146" rx="73" ry="12" fill="#090F1B" stroke="var(--accent)" stroke-width="1.8" />
+              <ellipse class="lamp-cone" cx="215" cy="146" rx="38" ry="8" fill="url(#bulbGlow)" />
+              <circle class="lamp-cone" cx="215" cy="151" r="10" fill="#FFFFFF" opacity="0.92" />
+
+              <g id="cordGroup" role="button" tabindex="0" aria-label="Pull lamp cord to toggle light and change color theme">
+                <line x1="252" y1="146" x2="252" y2="262" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="2 2" />
+                <rect x="228" y="146" width="48" height="150" fill="transparent" />
+                <circle class="pulse-ring" cx="252" cy="272" r="14" fill="none" stroke="var(--accent)" stroke-width="1.5" />
+                <circle cx="252" cy="272" r="10" fill="#0B111E" stroke="var(--accent)" stroke-width="2.4" />
+                <circle cx="252" cy="272" r="3.5" fill="var(--accent)" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="triggerCordPull()" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border accent-border text-xs sm:text-sm font-semibold text-white flex items-center gap-2 accent-glow cursor-pointer transition-all">
+              <span>Pull Cord / Switch Hue</span>
+              <span id="lampStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/40 accent-text">ON</span>
+            </button>
+            <span class="text-xs text-slate-400">Click ring to switch hue &bull; Double-click to toggle lamp</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Glassmorphic Firebase Client Portal (Sign In / Sign Up / Create Order) -->
+        <div class="lg:col-span-6 flex justify-center lg:justify-end">
+          <div id="portalCard" class="glass-panel rounded-3xl w-full max-w-md p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] accent-text">NexaCoreVerve Client Portal</p>
+                <h2 id="portalTitle" class="font-display text-2xl font-bold text-white mt-0.5">Welcome Back</h2>
+              </div>
+              <span id="authStatusPill" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/5 border border-white/15 text-slate-300">
+                Guest Mode
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/35 border border-white/10 mb-5 text-xs font-semibold">
+              <button type="button" data-tab="login" class="portal-tab py-2 rounded-xl transition-all cursor-pointer bg-white/10 text-white">Sign In</button>
+              <button type="button" data-tab="signup" class="portal-tab py-2 rounded-xl transition-all cursor-pointer text-slate-400 hover:text-white">Sign Up</button>
+              <button type="button" data-tab="inquiry" class="portal-tab py-2 rounded-xl transition-all cursor-pointer text-slate-400 hover:text-white">Create Order</button>
+            </div>
+
+            <!-- TAB 1: SIGN IN -->
+            <form id="tabLogin" class="portal-pane space-y-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+                <input id="loginEmail" type="email" required placeholder="client@company.com" class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-[var(--accent)] text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+                <input id="loginPassword" type="password" required placeholder="Enter password" class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-[var(--accent)] text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl accent-bg text-[#060D1A] font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer shadow-lg">
+                Sign In to Dashboard
+              </button>
+              <p class="text-[11px] text-center text-slate-400">
+                Admin login (<code class="text-slate-200">nexacorevervecorporation@gmail.com</code>) unlocks all client orders &amp; AI logs.
+              </p>
+            </form>
+
+            <!-- TAB 2: SIGN UP -->
+            <form id="tabSignup" class="portal-pane hidden space-y-3.5">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Full Name / Company</label>
+                <input id="signupName" type="text" required placeholder="e.g. North Bengal Pharma" class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-[var(--accent)] text-sm text-white placeholder-slate-500 outline-none" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">Email</label>
+                  <input id="signupEmail" type="email" required placeholder="you@brand.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-[var(--accent)] text-sm text-white placeholder-slate-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">Phone / WhatsApp</label>
+                  <input id="signupPhone" type="tel" placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-[var(--accent)] text-sm text-white placeholder-slate-500 outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Password (min 6 chars)</label>
+                <input id="signupPassword" type="password" minlength="6" required placeholder="Create password" class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-[var(--accent)] text-sm text-white placeholder-slate-500 outline-none" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl accent-bg text-[#060D1A] font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer shadow-lg">
+                Create Free Account
+              </button>
+            </form>
+
+            <!-- TAB 3: CREATE ORDER -->
+            <div id="tabInquiry" class="portal-pane hidden space-y-3.5">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <p class="font-semibold text-white truncate" id="profileDisplayName">Not signed in</p>
+                  <p class="text-slate-400 truncate" id="profileDisplayMeta">Sign in to sync orders in real time</p>
+                </div>
+                <button id="logoutBtn" type="button" onclick="logoutAccount()" class="hidden px-2.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 font-semibold text-[11px] cursor-pointer">
+                  Sign Out
+                </button>
+              </div>
+
+              <form id="portalQuickInquiryForm" class="space-y-3">
+                <input id="portalProjectTitle" type="text" required placeholder="Order / Project title (e.g. 30ml Serum Carton)" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder-slate-500 outline-none focus:border-[var(--accent)]" />
+                <select id="portalDivision" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white outline-none focus:border-[var(--accent)]">
+                  <option value="Brand & Graphic Design">Brand &amp; Graphic Design</option>
+                  <option value="Packaging & Dielines">Packaging &amp; Dielines</option>
+                  <option value="Metallic & Offset Print">Metallic &amp; Offset Print</option>
+                  <option value="Raw Materials & Chemicals">Raw Materials &amp; Chemicals</option>
+                  <option value="Pots, Bottles & Containers">Pots, Bottles &amp; Containers</option>
+                  <option value="Contract Manufacturing">Contract Manufacturing</option>
+                </select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input id="portalQuantity" type="text" placeholder="Quantity / Size (e.g. 5,000 pcs)" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 outline-none focus:border-[var(--accent)]" />
+                  <input id="portalDeadline" type="date" aria-label="Target Date" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/10 text-xs sm:text-sm text-white outline-none focus:border-[var(--accent)]" />
+                </div>
+                <textarea id="portalNotes" rows="2" required placeholder="Specifications, foil finish, raw material grade, or delivery notes..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder-slate-500 outline-none focus:border-[var(--accent)]"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl accent-bg text-[#060D1A] font-bold text-sm cursor-pointer">
+                  Submit Order
+                </button>
+              </form>
+              <a href="#dashboardSection" class="block text-center text-xs font-semibold accent-text hover:underline">Open Full Live Dashboard &darr;</a>
+            </div>
+
+            <p id="portalFeedback" class="mt-4 text-xs text-center font-medium accent-text min-h-[1rem]" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2B. LIVE CLIENT / ADMIN DASHBOARD SECTION -->
+  <section id="dashboardSection" class="py-16 sm:py-24 bg-[#071222]/90 border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8 reveal">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] accent-text">Real-Time Cloud Dashboard</span>
+            <span id="adminBadge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              Admin Mode
+            </span>
+          </div>
+          <h2 id="dashboardHeading" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Client Profile &amp; Work History</h2>
+          <p id="dashboardSub" class="text-sm text-slate-400 mt-1">Sign in above to view your live project stats, status updates, and admin replies.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="syncIndicator" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-slate-500" id="syncDot"></span>
+            <span id="syncLabel">Offline / Guest</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 4 Stats Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 reveal">
+        <div class="glass-panel rounded-2xl p-5">
+          <p class="text-xs text-slate-400 uppercase tracking-wider">Total Orders</p>
+          <p id="statTotal" class="font-display text-3xl font-bold text-white mt-1">0</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5">
+          <p class="text-xs text-amber-300 uppercase tracking-wider">Pending</p>
+          <p id="statPending" class="font-display text-3xl font-bold text-amber-200 mt-1">0</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5">
+          <p class="text-xs text-sky-300 uppercase tracking-wider">In Progress</p>
+          <p id="statInProgress" class="font-display text-3xl font-bold text-sky-200 mt-1">0</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5">
+          <p class="text-xs text-emerald-300 uppercase tracking-wider">Completed</p>
+          <p id="statCompleted" class="font-display text-3xl font-bold text-emerald-200 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Work History Table -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 reveal">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <h3 id="ordersTableTitle" class="font-display text-xl font-bold text-white">Live Inquiries &amp; Order Tracker</h3>
+          <span class="text-xs text-slate-400">Updates appear instantly via Firestore</span>
+        </div>
+        <div id="recentInquiriesContainer" class="space-y-3"></div>
+      </div>
+
+      <!-- AI Q&A History -->
+      <div id="aiHistoryPanel" class="glass-panel rounded-3xl p-6 sm:p-8 mt-6 reveal">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-display text-xl font-bold text-white">AI Assistant Q&amp;A History</h3>
+          <span class="text-xs text-slate-400">Synced with Firestore when signed in</span>
+        </div>
+        <div id="aiHistoryContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FOUR CORE BUSINESS DIVISIONS -->
+  <section id="divisions" class="py-20 sm:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] accent-text">Integrated Industrial Solutions</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">Core Business Divisions</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Hover any card for dynamic studio glow or ask our free AI assistant to estimate specs &amp; build a quotation draft instantly.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <article class="division-card glass-panel rounded-3xl p-7 sm:p-8 reveal">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 border accent-border flex items-center justify-center accent-text">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 border border-white/10 accent-text">01</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white mb-2">Brand &amp; Graphic Design + Metallic Print</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Brand identities, packaging dielines, gold &amp; silver metallic foil stamping, raised Spot UV, embossing, and velvet offset print finishing.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6 text-xs text-slate-300">
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Foil Stamping</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Spot UV</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Embossing</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Dielines</span>
+          </div>
+          <button type="button" onclick="openDivisionInAI('Metallic & Offset Print')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[var(--accent)] text-sm font-semibold text-white transition-all cursor-pointer">
+            Ask AI / Request Quote &rarr;
+          </button>
+        </article>
+
+        <article class="division-card glass-panel rounded-3xl p-7 sm:p-8 reveal">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 border accent-border flex items-center justify-center accent-text">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 border border-white/10 accent-text">02</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white mb-2">Pots, Bottles, Containers &amp; Packaging</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Primary containers and secondary packaging sourced for pharmaceutical, cosmetic, herbal, and retail product lines.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6 text-xs text-slate-300">
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Bottles &amp; Droppers</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Jars &amp; Pots</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Medicine Boxes</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Labels</span>
+          </div>
+          <button type="button" onclick="openDivisionInAI('Pots, Bottles & Containers')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[var(--accent)] text-sm font-semibold text-white transition-all cursor-pointer">
+            Ask AI / Request Quote &rarr;
+          </button>
+        </article>
+
+        <article class="division-card glass-panel rounded-3xl p-7 sm:p-8 reveal">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 border accent-border flex items-center justify-center accent-text">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 border border-white/10 accent-text">03</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white mb-2">Raw Materials &amp; Chemicals Supply</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Dependable procurement and bulk supply of cosmetic, food-grade, and pharmaceutical raw materials and excipients.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6 text-xs text-slate-300">
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Cosmetic Inputs</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Food-Grade</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Pharma Excipients</span>
+          </div>
+          <button type="button" onclick="openDivisionInAI('Raw Materials & Chemicals')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[var(--accent)] text-sm font-semibold text-white transition-all cursor-pointer">
+            Ask AI / Request Quote &rarr;
+          </button>
+        </article>
+
+        <article class="division-card glass-panel rounded-3xl p-7 sm:p-8 reveal">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 border accent-border flex items-center justify-center accent-text">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 border border-white/10 accent-text">04</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white mb-2">Contract Manufacturing</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Third-party and scalable production coordination for emerging brands expanding medicine, herbal, and cosmetic product lines.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6 text-xs text-slate-300">
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Third-Party</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Scalable Batches</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Finished Delivery</span>
+          </div>
+          <button type="button" onclick="openDivisionInAI('Contract Manufacturing')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[var(--accent)] text-sm font-semibold text-white transition-all cursor-pointer">
+            Ask AI / Request Quote &rarr;
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3B. SELECTED WORK & CASE STUDIES (BRATUS-INSPIRED DUAL FILTER) -->
+  <section id="work" class="py-20 sm:py-28 bg-[#071222]/75 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.24em] accent-text">Selected Work &amp; Case Studies</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">Strategic Packaging &amp; Brand Systems</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Explore our packaging hierarchy, metallic print craft, and supply-chain deliverables filtered by category and industry sector.
+          </p>
+        </div>
+        <div id="workCountBadge" class="text-xs font-semibold text-slate-300 px-4 py-2 rounded-full bg-white/5 border border-white/10 w-fit">
+          Showing 4 Case Studies
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-10 space-y-4 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400 w-24 shrink-0">Category</span>
+          <div id="categoryFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-cat="All" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-300 hover:text-white transition-all cursor-pointer">All</button>
+            <button type="button" data-cat="Brand Identity" class="filter-pill px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-300 hover:text-white transition-all cursor-pointer">Brand Identity</button>
+            <button type="button" data-cat="Packaging & Label" class="filter-pill px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-300 hover:text-white transition-all cursor-pointer">Packaging &amp; Label</button>
+            <button type="button" data-cat="Metallic Print" class="filter-pill px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-300 hover:text-white transition-all cursor-pointer">Metallic Print</button>
+            <button type="button" data-cat="Raw Materials & Supply" class="filter-pill px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-300 hover:text-white transition-all cursor-pointer">Raw Materials &amp; Supply</button>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-3 flex flex-col sm:flex-row sm:items-center gap-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400 w-24 shrink-0">Sector</span>
+          <div id="sectorFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-sec="All" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-300 hover:text-white transition-all cursor-pointer">All</button>
+            <button type="button" data-sec="Pharmaceuticals" class="filter-pill px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-300 hover:text-white transition-all cursor-pointer">Pharmaceuticals</button>
+            <button type="button" data-sec="Beauty & Cosmetics" class="filter-pill px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-300 hover:text-white transition-all cursor-pointer">Beauty &amp; Cosmetics</button>
+            <button type="button" data-sec="Food & Beverage" class="filter-pill px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-300 hover:text-white transition-all cursor-pointer">Food &amp; Beverage</button>
+            <button type="button" data-sec="Industrial & Corporate" class="filter-pill px-3.5 py-1.5 rounded-full text-xs border border-white/15 bg-white/5 text-slate-300 hover:text-white transition-all cursor-pointer">Industrial &amp; Corporate</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="caseStudiesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"></div>
+    </div>
+  </section>
+
+  <!-- 3C. EXPERTISE & STRATEGIC APPROACH MATRIX -->
+  <section id="approach" class="py-20 sm:py-28 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] accent-text">Expertise &amp; Strategic Approach</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">One Integrated Chain. Zero Friction.</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          From brand strategy to finished product delivery — NexaCoreVerve aligns creative precision with industrial supply.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+        <div class="glass-panel rounded-2xl p-6 border-l-4 accent-border">
+          <span class="text-xs font-bold accent-text uppercase tracking-widest">Phase 01</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1 mb-2">Strategy</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Market positioning, packaging hierarchy, and SKU architecture for North Bengal &amp; national brands.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6 border-l-4 accent-border">
+          <span class="text-xs font-bold accent-text uppercase tracking-widest">Phase 02</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1 mb-2">Identity</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Distinctive logos, typography systems, color guidelines, and corporate brand assets built for shelf impact.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6 border-l-4 accent-border">
+          <span class="text-xs font-bold accent-text uppercase tracking-widest">Phase 03</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1 mb-2">Packaging &amp; Dielines</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Technical dielines, medicine cartons, blister strip layouts, amber dropper bottles, jars, and tamper-evident labels.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6 border-l-4 accent-border">
+          <span class="text-xs font-bold accent-text uppercase tracking-widest">Phase 04</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1 mb-2">Metallic Printing</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Gold/Silver hot-foil stamping, raised Spot UV, precision embossing, and velvet matte offset finishing via Dhaka press partners.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6 border-l-4 accent-border">
+          <span class="text-xs font-bold accent-text uppercase tracking-widest">Phase 05</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1 mb-2">Raw Materials</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Verified chemical, cosmetic, food-grade, and pharmaceutical raw materials sourced reliably through Mitford &amp; direct channels.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6 border-l-4 accent-border">
+          <span class="text-xs font-bold accent-text uppercase tracking-widest">Phase 06</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1 mb-2">Contract Manufacturing</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">End-to-end third-party production coordination, formulation support, packaging integration, and finished batch dispatch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D. MARQUEE -->
+  <section class="py-10 border-y border-white/10 bg-black/30 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 mb-4 text-center">
+      <span class="text-[11px] font-bold uppercase tracking-[0.26em] text-slate-400">Industries &amp; Sectors Served</span>
+    </div>
+    <div class="relative overflow-hidden">
+      <div class="marquee-track flex items-center gap-10 px-4 text-sm sm:text-base font-display font-semibold text-slate-300 tracking-wide">
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Pharmaceuticals &amp; Healthcare</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Beauty &amp; Skincare</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Food &amp; Beverage</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Herbal &amp; Nutraceuticals</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Corporate &amp; Retail</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Chemical &amp; Industrial</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Pharmaceuticals &amp; Healthcare</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Beauty &amp; Skincare</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Food &amp; Beverage</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Herbal &amp; Nutraceuticals</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Corporate &amp; Retail</span>
+        <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full accent-bg"></span>Chemical &amp; Industrial</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SOURCING HUBS & WORKFLOW -->
+  <section id="sourcing" class="py-20 sm:py-28 bg-[#081322]/85 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] accent-text">Dhaka Sourcing &amp; North Bengal Operations</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Seamless Supply Chain Execution</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14">
+        <div class="glass-panel rounded-3xl p-7 reveal">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-xl font-bold text-white">Dhaka Sourcing Network</h3>
+            <span class="text-xs font-semibold accent-text px-3 py-1 rounded-full bg-white/5 border border-white/10">Chawkbazar &bull; Mitford</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Direct procurement channels across Chawkbazar, Mitford, and specialized offset/metallic press partners ensure authentic packaging containers, chemical inputs, and luxury finishing quality.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-7 reveal">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-xl font-bold text-white">Bogura &amp; North Bengal Hub</h3>
+            <span class="text-xs font-semibold accent-text px-3 py-1 rounded-full bg-white/5 border border-white/10">Regional &amp; Nationwide</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Managed locally from Bogura for responsive consultation, sample review, transparent pricing, and organized logistics delivery across North Bengal and nationwide.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-panel rounded-2xl p-6 reveal">
+          <span class="font-display text-3xl font-bold accent-text block mb-2">01</span>
+          <h4 class="font-bold text-white mb-1.5">Consultation &amp; Specs</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Define container sizes, foil finishes, raw material grades, or production goals.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6 reveal" style="transition-delay: 80ms;">
+          <span class="font-display text-3xl font-bold accent-text block mb-2">02</span>
+          <h4 class="font-bold text-white mb-1.5">Design &amp; Sourcing</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Artwork &amp; dielines finalized while Dhaka sourcing &amp; press partners align.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6 reveal" style="transition-delay: 160ms;">
+          <span class="font-display text-3xl font-bold accent-text block mb-2">03</span>
+          <h4 class="font-bold text-white mb-1.5">Production &amp; Finishing</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Metallic foil printing, batching, or partner contract manufacturing begins.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6 reveal" style="transition-delay: 240ms;">
+          <span class="font-display text-3xl font-bold accent-text block mb-2">04</span>
+          <h4 class="font-bold text-white mb-1.5">Quality &amp; Dispatch</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Final inspection and timely delivery to Bogura, North Bengal &amp; nationwide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT -->
+  <section id="contact" class="py-20 sm:py-28">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-7 sm:p-10 border accent-border/40 reveal">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] accent-text">Direct Corporate Desk</span>
+          <h2 class="font-display text-3xl font-bold text-white mt-1.5">NexaCoreVerve Corporation</h2>
+          <p class="text-sm text-slate-400 mt-1">Bogura, Rajshahi Division, Bangladesh &bull; <span class="accent-text">@ncvcorporation</span></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-2xl bg-black/35 border border-white/10">
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Phone / WhatsApp</p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <a href="tel:+8801538641814" class="font-display text-lg font-bold text-white hover:accent-text transition-colors">+880 1538-641814</a>
+              <button type="button" onclick="copyText('+880 1538-641814', 'phoneCopyMsg')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white cursor-pointer">Copy</button>
+            </div>
+            <p id="phoneCopyMsg" class="text-xs accent-text mt-1 h-4"></p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-black/35 border border-white/10">
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Official Email</p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <a href="mailto:nexacorevervecorporation@gmail.com" class="font-semibold text-white hover:accent-text break-all text-xs sm:text-sm">nexacorevervecorporation@gmail.com</a>
+              <button type="button" onclick="copyText('nexacorevervecorporation@gmail.com', 'emailCopyMsg')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white cursor-pointer">Copy</button>
+            </div>
+            <p id="emailCopyMsg" class="text-xs accent-text mt-1 h-4"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+          <a href="https://wa.me/8801538641814?text=Hello%20NexaCoreVerve%20Corporation%20(%40ncvcorporation)%2C%20I%20would%20like%20to%20inquire." target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl accent-bg text-[#060D1A] font-bold text-sm text-center hover:opacity-90 transition-opacity">WhatsApp Now</a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nexacorevervecorporation@gmail.com&su=Business%20Inquiry%20-%20NexaCoreVerve%20Corporation" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm text-center transition-colors">Open Gmail</a>
+          <a href="https://www.facebook.com/ncvcorporation" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm text-center transition-colors">Facebook Page</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#050C17] py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <span>&copy; 2026 <strong class="text-white">NexaCoreVerve Corporation</strong> (@ncvcorporation). All rights reserved.</span>
+      <span>Bogura, Bangladesh &bull; <a href="tel:+8801538641814" class="accent-text hover:underline">+880 1538-641814</a> &bull; <a href="https://www.facebook.com/ncvcorporation" target="_blank" rel="noopener noreferrer" class="accent-text hover:underline">facebook.com/ncvcorporation</a></span>
+    </div>
+  </footer>
+
+  <!-- 6. FREE BUILT-IN SMART AI ASSISTANT -->
+  <button id="aiFloatBtn" type="button" onclick="toggleAIDrawer()" aria-label="Open NexaCoreVerve AI Assistant" class="fixed bottom-6 right-6 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full accent-bg text-[#060D1A] shadow-2xl accent-glow flex items-center justify-center float-slow cursor-pointer">
+    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+    </svg>
+  </button>
+
+  <div id="aiDrawer" class="fixed bottom-24 right-4 sm:right-6 z-50 hidden w-[calc(100vw-2rem)] sm:w-[390px] max-h-[75vh] glass-panel rounded-3xl border accent-border/45 shadow-2xl flex flex-col overflow-hidden">
+    <div class="px-5 py-4 bg-black/45 border-b border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl accent-bg text-[#060D1A] flex items-center justify-center font-extrabold text-xs">AI</div>
+        <div>
+          <h4 class="font-display font-bold text-white text-sm">NCV Smart Assistant</h4>
+          <p class="text-[11px] accent-text">Free &bull; Syncs with Firebase</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleAIDrawer(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-4 py-2.5 bg-black/25 border-b border-white/5 flex gap-2 overflow-x-auto text-[11px]">
+      <button type="button" onclick="sendAIMessage('Recommend packaging & metallic print for a cosmetic serum')" class="whitespace-nowrap px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 cursor-pointer">Cosmetic Serum</button>
+      <button type="button" onclick="sendAIMessage('MOQ & pricing info for medicine boxes')" class="whitespace-nowrap px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 cursor-pointer">MOQ &amp; Boxes</button>
+      <button type="button" onclick="sendAIMessage('Build a ready quotation draft for me')" class="whitespace-nowrap px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 cursor-pointer">Build Draft</button>
+    </div>
+
+    <div id="aiMessages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm min-h-[220px]">
+      <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-slate-200 leading-relaxed">
+        Hello! I'm your free <strong>NexaCoreVerve AI Assistant</strong>. Tell me what you need—bottles, metallic foil boxes, raw materials, or contract manufacturing—and I'll save your request directly to your dashboard &amp; build a ready WhatsApp/Email draft!
+      </div>
+    </div>
+
+    <form id="aiForm" class="p-3 bg-black/45 border-t border-white/10 flex items-center gap-2">
+      <input id="aiInput" type="text" placeholder="Ask about bottles, foil print, MOQ..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-[var(--accent)] text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+      <button type="submit" class="px-4 py-2.5 rounded-xl accent-bg text-[#060D1A] font-bold text-xs cursor-pointer">Send</button>
+    </form>
+  </div>
+
+  <!-- FIREBASE REAL-TIME APP SCRIPT (ES MODULE) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      doc,
+      updateDoc,
+      setDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Live Firebase configuration for NexaCoreVerve Corporation ("nexacoreverve-web")
+    const firebaseConfig = {
+      apiKey: "AIzaSyChBPwwxHzI2imHIlNUMJniVoIZwhk-Q60",
+      authDomain: "nexacoreverve-web.firebaseapp.com",
+      projectId: "nexacoreverve-web",
+      storageBucket: "nexacoreverve-web.firebasestorage.app",
+      messagingSenderId: "951651398469",
+      appId: "1:951651398469:web:4bbd58609b4b86de68042c"
+    };
+
+    const ADMIN_EMAIL = "nexacorevervecorporation@gmail.com";
+    const PHONE_DISPLAY = "+880 1538-641814";
+    const WA_HANDLE = "@ncvcorporation";
+    const LOCAL_AI_KEY = "ncv_local_ai_history_v1";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let unsubInquiries = null;
+    let unsubAI = null;
+    let latestFirestoreAI = [];
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c]));
+    }
+
+    function setFeedback(msg) {
+      const el = document.getElementById('portalFeedback');
+      if (!el) return;
+      el.textContent = msg;
+      clearTimeout(setFeedback._t);
+      setFeedback._t = setTimeout(() => { el.textContent = ''; }, 4200);
+    }
+
+    function loadLocalAIHistory() {
+      try {
+        const raw = localStorage.getItem(LOCAL_AI_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalAIHistory(entry) {
+      try {
+        const existing = loadLocalAIHistory();
+        existing.unshift(entry);
+        localStorage.setItem(LOCAL_AI_KEY, JSON.stringify(existing.slice(0, 25)));
+      } catch (_) {}
+    }
+
+    // --- PULL-CORD LAMP & 5-HUE SWITCHER ---
+    const HUES = [
+      { name: 'Metallic Gold', hex: '#D4AF37', rgb: '212, 175, 55' },
+      { name: 'Deep Emerald', hex: '#10B981', rgb: '16, 185, 129' },
+      { name: 'Emerald Cyan', hex: '#06B6D4', rgb: '6, 182, 212' },
+      { name: 'Rose Magenta', hex: '#F43F5E', rgb: '244, 63, 94' },
+      { name: 'Royal Cobalt', hex: '#3B82F6', rgb: '59, 130, 246' },
+    ];
+    let hueIndex = 0;
+    let lampIsOn = true;
+
+    function applyHue(index) {
+      const h = HUES[index];
+      document.documentElement.style.setProperty('--accent', h.hex);
+      document.documentElement.style.setProperty('--accent-rgb', h.rgb);
+      document.documentElement.style.setProperty('--glow', `rgba(${h.rgb}, 0.34)`);
+      document.documentElement.style.setProperty('--glow-strong', `rgba(${h.rgb}, 0.58)`);
+      document.getElementById('hueName').textContent = h.name;
+      document.getElementById('hueNameMobile').textContent = h.name;
+    }
+
+    function syncLampBadge() {
+      document.getElementById('lampStatusBadge').textContent = lampIsOn ? `ON · ${HUES[hueIndex].name}` : 'OFF';
+    }
+
+    window.triggerCordPull = function () {
+      const cord = document.getElementById('cordGroup');
+      cord.classList.remove('cord-pulling');
+      void cord.offsetWidth;
+      cord.classList.add('cord-pulling');
+      if (!lampIsOn) {
+        lampIsOn = true;
+        document.body.classList.add('lamp-on');
+      } else {
+        hueIndex = (hueIndex + 1) % HUES.length;
+        applyHue(hueIndex);
+      }
+      syncLampBadge();
+    };
+
+    const cordEl = document.getElementById('cordGroup');
+    cordEl.addEventListener('click', window.triggerCordPull);
+    cordEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        window.triggerCordPull();
+      }
+    });
+    cordEl.addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      lampIsOn = !lampIsOn;
+      document.body.classList.toggle('lamp-on', lampIsOn);
+      syncLampBadge();
+    });
+
+    // --- MOBILE NAV, REVEAL & COPY ---
+    window.closeMobileNav = () => document.getElementById('mobileNav').classList.add('hidden');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    document.querySelectorAll('.division-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    window.copyText = function (text, feedbackId) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (_) {}
+      document.body.removeChild(ta);
+      if (feedbackId) {
+        const el = document.getElementById(feedbackId);
+        if (el) {
+          el.textContent = `Copied: ${text}`;
+          setTimeout(() => { el.textContent = ''; }, 2200);
+        }
+      }
+    };
+
+    // --- PORTAL TABS ---
+    const portalTabs = document.querySelectorAll('.portal-tab');
+    const portalPanes = {
+      login: document.getElementById('tabLogin'),
+      signup: document.getElementById('tabSignup'),
+      inquiry: document.getElementById('tabInquiry'),
+    };
+    function switchPortalTab(tabName) {
+      portalTabs.forEach((t) => {
+        const active = t.dataset.tab === tabName;
+        t.classList.toggle('bg-white/10', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('text-slate-400', !active);
+      });
+      Object.entries(portalPanes).forEach(([k, el]) => el.classList.toggle('hidden', k !== tabName));
+    }
+    portalTabs.forEach((t) => t.addEventListener('click', () => switchPortalTab(t.dataset.tab)));
+
+    // --- FIRESTORE REAL-TIME DASHBOARD ---
+    function isAdmin(user) {
+      return !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    }
+
+    function updateDashboardHeader(user) {
+      const pill = document.getElementById('authStatusPill');
+      const title = document.getElementById('portalTitle');
+      const dispName = document.getElementById('profileDisplayName');
+      const dispMeta = document.getElementById('profileDisplayMeta');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const adminBadge = document.getElementById('adminBadge');
+      const dashHeading = document.getElementById('dashboardHeading');
+      const dashSub = document.getElementById('dashboardSub');
+      const ordersTitle = document.getElementById('ordersTableTitle');
+      const syncDot = document.getElementById('syncDot');
+      const syncLabel = document.getElementById('syncLabel');
+
+      if (user) {
+        const admin = isAdmin(user);
+        pill.textContent = admin ? 'Admin' : 'Signed In';
+        title.textContent = admin ? 'Admin Desk' : (user.displayName ? user.displayName.split(' ')[0] : 'Client Portal');
+        dispName.textContent = user.displayName || user.email;
+        dispMeta.textContent = user.email;
+        logoutBtn.classList.remove('hidden');
+        adminBadge.classList.toggle('hidden', !admin);
+        dashHeading.textContent = admin ? 'Admin Command Dashboard' : 'My Profile & Order History';
+        dashSub.textContent = admin
+          ? 'Viewing ALL clients’ orders & AI Q&A history in real time. Update status (Pending / In Progress / Completed) or send live replies.'
+          : 'Live view of your orders, status updates, and admin replies from NexaCoreVerve Corporation.';
+        ordersTitle.textContent = admin ? 'All Client Orders & Inquiries' : 'My Orders & Status Tracker';
+        syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        syncLabel.textContent = 'Firestore Live';
+      } else {
+        pill.textContent = 'Guest Mode';
+        title.textContent = 'Welcome Back';
+        dispName.textContent = 'Not signed in';
+        dispMeta.textContent = 'Sign in to create & sync orders in real time';
+        logoutBtn.classList.add('hidden');
+        adminBadge.classList.add('hidden');
+        dashHeading.textContent = 'Client Profile & Order History';
+        dashSub.textContent = 'Sign in above to view your live project stats, status updates, and admin replies.';
+        ordersTitle.textContent = 'Live Inquiries & Order Tracker';
+        syncDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        syncLabel.textContent = 'Offline / Guest';
+      }
+    }
+
+    function renderStats(list) {
+      document.getElementById('statTotal').textContent = list.length;
+      document.getElementById('statPending').textContent = list.filter((i) => (i.status || 'Pending') === 'Pending').length;
+      document.getElementById('statInProgress').textContent = list.filter((i) => i.status === 'In Progress').length;
+      document.getElementById('statCompleted').textContent = list.filter((i) => i.status === 'Completed').length;
+    }
+
+    function renderOrdersTable(allOrders) {
+      const container = document.getElementById('recentInquiriesContainer');
+      const admin = isAdmin(currentUser);
+      const visibleOrders = admin
+        ? allOrders
+        : currentUser
+          ? allOrders.filter((o) => o.userEmail === currentUser.email || o.userId === currentUser.uid)
+          : [];
+
+      renderStats(visibleOrders);
+
+      if (!currentUser) {
+        container.innerHTML = `<div class="p-8 rounded-2xl border border-dashed border-white/15 text-center text-sm text-slate-400">Please <strong>Sign In</strong> or <strong>Sign Up</strong> in the Client Portal above to view your real-time orders and admin updates.</div>`;
+        return;
+      }
+      if (!visibleOrders.length) {
+        container.innerHTML = `<div class="p-8 rounded-2xl border border-dashed border-white/15 text-center text-sm text-slate-400">No orders found yet. Open <strong>Create Order</strong> in the portal above or ask the Smart AI Assistant!</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="overflow-x-auto rounded-2xl border border-white/10">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-black/50 border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-4">Order / Client</th>
+                <th class="py-3 px-4">Division &amp; Specs</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Admin Update / Reply</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 bg-black/25">
+              ${visibleOrders.map((item) => {
+                const st = item.status || 'Pending';
+                const badgeCls = st === 'Completed'
+                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
+                  : st === 'In Progress'
+                    ? 'bg-sky-500/20 text-sky-300 border-sky-400/40'
+                    : 'bg-amber-500/20 text-amber-200 border-amber-400/40';
+                const dateStr = item.createdAt?.toDate ? item.createdAt.toDate().toLocaleDateString() : (item.date || 'Just now');
+                return `
+                  <tr class="hover:bg-white/5 transition-colors align-top">
+                    <td class="py-3.5 px-4">
+                      <p class="font-semibold text-white">${escapeHtml(item.projectTitle || item.division)}</p>
+                      <p class="text-[11px] text-slate-400">${escapeHtml(item.clientName || item.userEmail)} &bull; ${escapeHtml(dateStr)}</p>
+                      <p class="text-xs text-slate-300 mt-1">${escapeHtml(item.notes)}</p>
+                    </td>
+                    <td class="py-3.5 px-4 space-y-1">
+                      <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full accent-bg text-[#060D1A]">${escapeHtml(item.division)}</span>
+                      ${item.quantity ? `<p class="text-[11px] text-slate-300">Qty/Size: ${escapeHtml(item.quantity)}</p>` : ''}
+                      ${item.deadline ? `<p class="text-[11px] text-slate-400">Target: ${escapeHtml(item.deadline)}</p>` : ''}
+                    </td>
+                    <td class="py-3.5 px-4">
+                      ${admin ? `
+                        <select data-id="${escapeHtml(item.id)}" class="admin-status-select px-2.5 py-1.5 rounded-lg bg-black/60 border border-white/20 text-xs text-white outline-none focus:border-[var(--accent)]">
+                          <option value="Pending" ${st === 'Pending' ? 'selected' : ''}>Pending</option>
+                          <option value="In Progress" ${st === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                          <option value="Completed" ${st === 'Completed' ? 'selected' : ''}>Completed</option>
+                        </select>
+                      ` : `
+                        <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold border ${badgeCls}">${escapeHtml(st)}</span>
+                      `}
+                    </td>
+                    <td class="py-3.5 px-4 min-w-[220px]">
+                      ${admin ? `
+                        <div class="flex flex-col gap-1.5">
+                          <input type="text" data-reply-id="${escapeHtml(item.id)}" value="${escapeHtml(item.adminReply || '')}" placeholder="Write live reply for client..." class="w-full px-3 py-1.5 rounded-lg bg-black/50 border border-white/15 text-xs text-white placeholder-slate-500 outline-none focus:border-[var(--accent)]" />
+                          <button type="button" data-save-id="${escapeHtml(item.id)}" class="admin-save-reply self-end px-3 py-1 rounded-lg accent-bg text-[#060D1A] text-[11px] font-bold cursor-pointer">Save Update</button>
+                        </div>
+                      ` : `
+                        <p class="text-xs ${item.adminReply ? 'text-emerald-200' : 'text-slate-500 italic'}">${escapeHtml(item.adminReply || 'Awaiting admin update...')}</p>
+                      `}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      if (admin) {
+        container.querySelectorAll('.admin-status-select').forEach((sel) => {
+          sel.addEventListener('change', async (e) => {
+            const id = e.target.dataset.id;
+            const status = e.target.value;
+            if (db && id) {
+              try {
+                await updateDoc(doc(db, 'inquiries', id), { status });
+                setFeedback(`Status updated to ${status}`);
+              } catch (err) {
+                setFeedback('Update error: ' + err.message);
+              }
+            }
+          });
+        });
+
+        container.querySelectorAll('.admin-save-reply').forEach((btn) => {
+          btn.addEventListener('click', async (e) => {
+            const id = e.target.dataset.saveId;
+            const input = container.querySelector(`input[data-reply-id="${id}"]`);
+            const reply = input ? input.value.trim() : '';
+            if (db && id) {
+              try {
+                await updateDoc(doc(db, 'inquiries', id), { adminReply: reply });
+                setFeedback('Admin reply pushed live to client!');
+              } catch (err) {
+                setFeedback('Reply error: ' + err.message);
+              }
+            }
+          });
+        });
+      }
+    }
+
+    function renderAIHistoryList() {
+      const container = document.getElementById('aiHistoryContainer');
+      const admin = isAdmin(currentUser);
+      const localEntries = loadLocalAIHistory();
+
+      let combined = [];
+      if (currentUser) {
+        const scopedCloud = admin
+          ? latestFirestoreAI
+          : latestFirestoreAI.filter((h) => h.userEmail === currentUser.email || h.userId === currentUser.uid);
+        combined = [...scopedCloud];
+      }
+
+      if (!combined.length && localEntries.length) {
+        combined = admin
+          ? localEntries
+          : currentUser
+            ? localEntries.filter((h) => !h.userEmail || h.userEmail === currentUser.email)
+            : localEntries;
+      }
+
+      if (!combined.length) {
+        container.innerHTML = `<p class="text-xs text-slate-500 col-span-full">No AI questions logged yet. Ask the NCV Smart Assistant in the bottom-right corner.</p>`;
+        return;
+      }
+
+      container.innerHTML = combined.slice(0, 12).map((h) => `
+        <div class="p-3.5 rounded-xl bg-black/35 border border-white/10 text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-white truncate">Q: ${escapeHtml(h.prompt)}</span>
+            <span class="text-[10px] accent-text shrink-0">${escapeHtml(h.userEmail || 'Visitor')}</span>
+          </div>
+          <p class="text-slate-400">A: ${escapeHtml(h.summary)}</p>
+        </div>
+      `).join('');
+    }
+
+    function subscribeRealtimeData() {
+      if (unsubInquiries) { unsubInquiries(); unsubInquiries = null; }
+      if (unsubAI) { unsubAI(); unsubAI = null; }
+      latestFirestoreAI = [];
+
+      if (!db || !currentUser) {
+        renderOrdersTable([]);
+        renderAIHistoryList();
+        return;
+      }
+
+      unsubInquiries = onSnapshot(collection(db, 'inquiries'), (snap) => {
+        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderOrdersTable(list);
+      }, (err) => setFeedback('Firestore orders error: ' + err.message));
+
+      unsubAI = onSnapshot(collection(db, 'ai_history'), (snap) => {
+        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        latestFirestoreAI = list;
+        renderAIHistoryList();
+      }, () => {
+        renderAIHistoryList();
+      });
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      updateDashboardHeader(user);
+      if (user) {
+        switchPortalTab('inquiry');
+      }
+      subscribeRealtimeData();
+    });
+
+    // SIGN UP
+    document.getElementById('tabSignup').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('signupPhone').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, { displayName: name });
+        await setDoc(doc(db, 'users', cred.user.uid), {
+          name,
+          email,
+          phone,
+          createdAt: serverTimestamp()
+        });
+        setFeedback('Account created! Welcome to your live dashboard.');
+        switchPortalTab('inquiry');
+      } catch (err) {
+        setFeedback(err.message);
+      }
+    });
+
+    // SIGN IN
+    document.getElementById('tabLogin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        setFeedback('Signed in! Loading your real-time data...');
+        switchPortalTab('inquiry');
+      } catch (err) {
+        setFeedback(err.message);
+      }
+    });
+
+    // SIGN OUT
+    window.logoutAccount = async function () {
+      try {
+        await signOut(auth);
+        switchPortalTab('login');
+        setFeedback('Signed out.');
+      } catch (err) {
+        setFeedback(err.message);
+      }
+    };
+
+    // SUBMIT NEW ORDER
+    async function saveInquiryToCloud(division, notes, source = 'Portal', projectTitle = '', quantity = '', deadline = '') {
+      if (!currentUser) {
+        setFeedback('Please Sign In or Sign Up in the portal first so your order syncs to your live dashboard.');
+        switchPortalTab('login');
+        return false;
+      }
+      try {
+        await addDoc(collection(db, 'inquiries'), {
+          userId: currentUser.uid,
+          userEmail: currentUser.email,
+          clientName: currentUser.displayName || currentUser.email,
+          projectTitle: projectTitle || `${division} Order`,
+          division,
+          quantity,
+          deadline,
+          notes,
+          source,
+          status: 'Pending',
+          adminReply: '',
+          createdAt: serverTimestamp(),
+          date: new Date().toLocaleDateString(),
+        });
+        return true;
+      } catch (err) {
+        setFeedback('Order save error: ' + err.message);
+        return false;
+      }
+    }
+
+    document.getElementById('portalQuickInquiryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const projectTitle = document.getElementById('portalProjectTitle').value.trim();
+      const division = document.getElementById('portalDivision').value;
+      const quantity = document.getElementById('portalQuantity').value.trim();
+      const deadline = document.getElementById('portalDeadline').value;
+      const notes = document.getElementById('portalNotes').value.trim();
+      if (!notes) return;
+
+      const saved = await saveInquiryToCloud(division, notes, 'Portal Order', projectTitle, quantity, deadline);
+      if (saved) {
+        document.getElementById('portalProjectTitle').value = '';
+        document.getElementById('portalQuantity').value = '';
+        document.getElementById('portalDeadline').value = '';
+        document.getElementById('portalNotes').value = '';
+        setFeedback('Order submitted! Check your live dashboard below.');
+      }
+    });
+
+    // --- SMART AI ASSISTANT ---
+    const aiDrawer = document.getElementById('aiDrawer');
+    const aiMessages = document.getElementById('aiMessages');
+
+    window.toggleAIDrawer = function (forceState) {
+      const open = typeof forceState === 'boolean' ? forceState : aiDrawer.classList.contains('hidden');
+      aiDrawer.classList.toggle('hidden', !open);
+      if (open) document.getElementById('aiInput').focus();
+    };
+
+    window.openDivisionInAI = function (division) {
+      window.toggleAIDrawer(true);
+      window.sendAIMessage(`I need a quotation for ${division}`);
+    };
+
+    function appendChat(role, htmlContent) {
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'ml-auto max-w-[85%] p-3 rounded-2xl accent-bg text-[#060D1A] font-medium';
+        div.textContent = htmlContent;
+      } else {
+        div.className = 'mr-auto max-w-[92%] p-3 rounded-2xl bg-white/5 border border-white/10 text-slate-200 leading-relaxed space-y-2';
+        div.innerHTML = htmlContent;
+      }
+      aiMessages.appendChild(div);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function generateAIResponse(query) {
+      const q = query.toLowerCase();
+      if (q.includes('serum') || q.includes('cosmetic') || q.includes('bottle') || q.includes('jar') || q.includes('dropper')) {
+        if (currentUser) {
+          saveInquiryToCloud('Pots, Bottles & Containers', query, 'AI Assistant', 'Cosmetic & Packaging Spec');
+        }
+        const wa = encodeURIComponent(`Hello NexaCoreVerve Corporation (${WA_HANDLE}), I'm interested in cosmetic bottles/jars/droppers & metallic foil boxes. Query: ${query}`);
+        return `<p><strong>Recommended:</strong> Pots, Bottles &amp; Containers + Brand &amp; Graphic Design + Metallic Print.</p>
+          <p class="text-slate-300">We suggest amber glass droppers or PET/HDPE bottles paired with <strong>gold foil &amp; Spot UV</strong> outer cartons.</p>
+          <a href="https://wa.me/8801538641814?text=${wa}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 px-3 py-1.5 rounded-lg accent-bg text-[#060D1A] font-bold text-xs">Send to WhatsApp (${PHONE_DISPLAY})</a>`;
+      }
+      if (q.includes('moq') || q.includes('price') || q.includes('box') || q.includes('print') || q.includes('foil')) {
+        if (currentUser) {
+          saveInquiryToCloud('Metallic & Offset Print', query, 'AI Assistant', 'Print & Dieline Quote');
+        }
+        const wa = encodeURIComponent(`Hello NexaCoreVerve Corporation (${WA_HANDLE}), please share MOQ & quotation for: ${query}`);
+        return `<p><strong>Metallic Print &amp; Dielines Guide:</strong></p>
+          <p class="text-slate-300">Gold/silver foil stamping, Spot UV, embossing, and offset printing coordinated from Bogura with Dhaka press partners.</p>
+          <a href="https://wa.me/8801538641814?text=${wa}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 px-3 py-1.5 rounded-lg accent-bg text-[#060D1A] font-bold text-xs">Request Exact Quote</a>`;
+      }
+      if (currentUser) {
+        saveInquiryToCloud('Contract Manufacturing', query, 'AI Assistant', 'AI Quotation Draft');
+      }
+      const waDraft = encodeURIComponent(`Hello NexaCoreVerve Corporation (${WA_HANDLE}),\nInquiry: ${query}`);
+      return `<p>Ready to send to <strong>${PHONE_DISPLAY}</strong> (<code>nexacorevervecorporation@gmail.com</code>):</p>
+        <a href="https://wa.me/8801538641814?text=${waDraft}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 px-3 py-1.5 rounded-lg accent-bg text-[#060D1A] font-bold text-xs">Open WhatsApp</a>`;
+    }
+
+    window.sendAIMessage = async function (text) {
+      const clean = text.trim();
+      if (!clean) return;
+      appendChat('user', clean);
+      const replyHtml = generateAIResponse(clean);
+      const plainSummary = replyHtml.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+      setTimeout(() => appendChat('ai', replyHtml), 220);
+
+      const entry = {
+        userId: currentUser ? currentUser.uid : 'guest',
+        userEmail: currentUser ? currentUser.email : 'Guest',
+        prompt: clean,
+        summary: plainSummary,
+        date: new Date().toLocaleDateString()
+      };
+      saveLocalAIHistory(entry);
+      renderAIHistoryList();
+
+      if (currentUser) {
+        try {
+          await addDoc(collection(db, 'ai_history'), {
+            userId: currentUser.uid,
+            userEmail: currentUser.email,
+            prompt: clean,
+            summary: plainSummary,
+            createdAt: serverTimestamp(),
+          });
+        } catch (_) {}
+      }
+    };
+
+    document.getElementById('aiForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('aiInput');
+      window.sendAIMessage(input.value);
+      input.value = '';
+    });
+
+    // --- SELECTED WORK & CASE STUDIES ---
+    const CASE_STUDIES = [
+      {
+        title: 'Apex Pharma Carton System',
+        sector: 'Pharmaceuticals',
+        category: 'Packaging & Label',
+        scope: 'Dieline • Dosage Hierarchy • Blister & Carton',
+        summary: 'High-clarity pharmaceutical outer carton system engineered with legible dosage coding, tamper-evident flaps, and batch-tracking panels.',
+        deliverables: ['Box Dieline', 'Offset Print', 'Blister Foil'],
+        artwork: `<div class="h-44 rounded-2xl bg-gradient-to-br from-[#0F3D3E] to-[#0A1628] border border-white/10 p-5 flex items-center justify-center"><div class="w-28 h-28 rounded-xl border-2 border-[#D4AF37]/70 bg-[#0A1628] flex flex-col items-center justify-center shadow-2xl"><span class="text-[10px] tracking-[0.2em] text-[#D4AF37] font-bold">RX-SERIES</span><span class="font-display text-lg font-bold text-white mt-1">PHARMA</span><div class="w-14 h-1 rounded-full bg-[#D4AF37] mt-2"></div></div></div>`
+      },
+      {
+        title: 'Aurum Botanical Serum Line',
+        sector: 'Beauty & Cosmetics',
+        category: 'Metallic Print',
+        scope: 'Amber Glass Dropper • Gold Foil • Spot UV',
+        summary: 'Luxury skincare packaging pairing 30ml amber dropper bottles with velvet matte cartons finished in hot-stamped metallic gold foil.',
+        deliverables: ['30ml Dropper', 'Gold Foil', 'Spot UV'],
+        artwork: `<div class="h-44 rounded-2xl bg-gradient-to-br from-[#1B1726] to-[#0A1628] border border-white/10 p-5 flex items-center justify-center gap-4"><div class="w-12 h-24 rounded-t-full rounded-b-lg bg-gradient-to-b from-[#D4AF37] to-[#6E5211] border border-[#F3D878]/60 shadow-lg"></div><div class="w-20 h-28 rounded-lg bg-[#0A1628] border border-[#D4AF37]/70 flex flex-col items-center justify-center"><span class="text-[10px] font-bold tracking-widest text-[#D4AF37] -rotate-90">SERUM</span></div></div>`
+      },
+      {
+        title: 'PureHarvest Nutraceutical Jars',
+        sector: 'Food & Beverage',
+        category: 'Raw Materials & Supply',
+        scope: 'HDPE Jars • Food-Grade Inputs • Security Seal',
+        summary: 'Turnkey container sourcing and tamper-evident labeling for regional herbal and nutrition supplement product launches.',
+        deliverables: ['HDPE Jars', 'Raw Materials', 'Hologram Seal'],
+        artwork: `<div class="h-44 rounded-2xl bg-gradient-to-br from-[#0F3D3E]/80 to-[#081322] border border-white/10 p-5 flex items-center justify-center"><div class="w-24 h-24 rounded-2xl bg-[#0A1628] border-2 border-emerald-400/50 flex flex-col items-center justify-center"><span class="w-14 h-3 rounded-t bg-[#D4AF37] mb-2"></span><span class="text-xs font-bold text-emerald-300">FOOD GRADE</span></div></div>`
+      },
+      {
+        title: 'NexaCoreVerve Corporate Suite',
+        sector: 'Industrial & Corporate',
+        category: 'Brand Identity',
+        scope: 'NCV Monogram • Foil Cards • Letterhead',
+        summary: 'Unified royal navy and metallic gold identity system spanning business cards, letterheads, company profiles, and proforma invoices.',
+        deliverables: ['NCV Logo', 'Foil Cards', 'Stationery'],
+        artwork: `<div class="h-44 rounded-2xl bg-gradient-to-br from-[#0A1628] via-[#0F3D3E]/70 to-[#0A1628] border border-[#D4AF37]/30 p-5 flex items-center justify-center"><div class="px-6 py-4 rounded-xl bg-[#0A1628] border border-[#D4AF37]/70 text-center shadow-2xl"><span class="font-display text-2xl font-bold text-[#D4AF37] tracking-widest">NCV</span><p class="text-[9px] uppercase tracking-[0.3em] text-slate-300 mt-1">Corporation</p></div></div>`
+      }
+    ];
+
+    let activeCat = 'All';
+    let activeSec = 'All';
+
+    function renderCaseStudies() {
+      const grid = document.getElementById('caseStudiesGrid');
+      const badge = document.getElementById('workCountBadge');
+      const filtered = CASE_STUDIES.filter((item) => {
+        const matchCat = activeCat === 'All' || item.category === activeCat;
+        const matchSec = activeSec === 'All' || item.sector === activeSec;
+        return matchCat && matchSec;
+      });
+      badge.textContent = `Showing ${filtered.length} Case ${filtered.length === 1 ? 'Study' : 'Studies'}`;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="md:col-span-2 glass-panel rounded-3xl p-10 text-center text-slate-400 text-sm">No case studies match this exact Category + Sector combination. Try selecting <strong>All</strong>.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((cs) => `
+        <article class="division-card glass-panel rounded-3xl p-6 sm:p-7 flex flex-col gap-5">
+          ${cs.artwork}
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider accent-text">${escapeHtml(cs.sector)}</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">${escapeHtml(cs.category)}</span>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1">${escapeHtml(cs.title)}</h3>
+            <p class="text-xs text-slate-400 mb-3">${escapeHtml(cs.scope)}</p>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">${escapeHtml(cs.summary)}</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              ${cs.deliverables.map((d) => `<span class="text-[11px] px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-slate-300">${escapeHtml(d)}</span>`).join('')}
+            </div>
+          </div>
+          <button type="button" onclick="openDivisionInAI('${escapeHtml(cs.title)} (${escapeHtml(cs.sector)})')" class="mt-auto w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[var(--accent)] text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer">
+            Inquire Similar Project &rarr;
+          </button>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('#categoryFilters .filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#categoryFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        renderCaseStudies();
+      });
+    });
+
+    document.querySelectorAll('#sectorFilters .filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sectorFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeSec = btn.dataset.sec;
+        renderCaseStudies();
+      });
+    });
+
+    applyHue(0);
+    syncLampBadge();
+    renderCaseStudies();
+    renderAIHistoryList();
+  </script>
+</body>
+</html>
